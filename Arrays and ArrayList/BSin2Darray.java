@@ -10,30 +10,30 @@ public class BSin2Darray {
             {33 , 34 , 38 , 50}};
             int target = 300;
             // int[]result = Binarysearch(arr , target);
-            int[]result = search(arr , target);
+            int[]result = Binarysearch(arr , target);
             
             System.out.println(Arrays.toString(result));
 
     }
     // method 1 
-//     static int[] Binarysearch(int [][] nums , int target){
-//         int r = 0;
-//         int c = nums.length-1;
-//         while(r<nums.length && c >=  0){
-//             int mid = r + (c-r)/2;
-//             if(nums[r][c]==target){
-//                 return new int[]{r,c};
-//             }
-//             else if(nums[r][c]<target){
-//                 r++;
-//             }
-//             else if(nums[r][c]>target){
-//                 c--;
-//             }
+    static int[] Binarysearch(int [][] nums , int target){
+        int r = 0;
+        int c = nums.length-1;
+        while(r<nums.length && c >=  0){
+            int mid = r + (c-r)/2;
+            if(nums[r][c]==target){
+                return new int[]{r,c};
+            }
+            else if(nums[r][c]<target){
+                r++;
+            }
+            else if(nums[r][c]>target){
+                c--;
+            }
             
-//     }
-//     return new int[]{-1,-1};
-// }
+    }
+    return new int[]{-1,-1};
+}
 
 }
 
