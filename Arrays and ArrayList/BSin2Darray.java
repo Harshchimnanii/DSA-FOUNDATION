@@ -34,39 +34,6 @@ public class BSin2Darray {
 //     }
 //     return new int[]{-1,-1};
 // }
-//    method 2 
-// search in rowprovided b/w the column provided
-static int [] binarysearch(int[][] matrix , int row , int cstart , int cend ,int target ){
-    while(cstart<cend){
-        int mid = cstart +(cend -cstart)/2;
-        if(matrix[row][mid] == target){
-            return new int[]{row , mid};
-        }
-        else if(matrix[row][mid]>target){
-            cend = mid-1;
-        }
-        else if(matrix[row][mid]<target){
-            cstart = mid+1; 
-        }
 
-    }
-    
-    return new int[]{-1, -1};
-}
-static int [] search(int[][] matrix , int target){
-    int rows = matrix.length;
-    int columns =matrix[0].length;
-    if(rows == 1){
-        return binarysearch(matrix, 0,0 ,  columns-1, target);
-    }
-    // run the loop till 2 rows are remaining 
-    int rstart = 0;
-    int rend = rows-1;
-    int cmid = columns/2;
-
-    while(rstart<rend){
-        int mid = 
-    }
-}
 }
 

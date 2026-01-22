@@ -12,6 +12,7 @@ public class BSinsortedmatrix {
         System.out.println(Arrays.toString(BSin2Dsortedarray(nums , target)));
 
     }
+    // staircase approach
     static int[] BSin2Dsortedarray(int arr[][] , int target){
         // int r = 0;
         // int c = arr.length-1;
@@ -31,32 +32,37 @@ public class BSinsortedmatrix {
 
 
         // Method 2
-        int r = arr.length-1;
-        int c = arr[0].length-1;
-        while(r<arr.length-1 && r>=0 && c<arr[0].length-1 && c>=0 ) {
-            int element = arr[r][c];
-            if(element == 0){
-                return new int []{r , c};
-            }
-            else if(element < target){
-                r++;
-            }
-            else if(element > target){
-                r--;
-            }
-            else{
+        int rows = arr.length;
+    int cols = arr[0].length;
+    
+    int start = 0;
+    int end = rows * cols - 1;
 
-            }
+    while (start <= end) {
+        int mid = start + (end - start) / 2;
+        
+        // Convert 1D index back to 2D coordinates
+        int r = mid / cols;
+        int c = mid % cols;
 
+        if (arr[r][c] == target) {
+            return new int[]{r, c};
         }
-        return new int[] {-1 , -1};
-
+        
+        if (arr[r][c] < target) {
+            start = mid + 1;
+        } else {
+            end = mid - 1;
+        }
     }
-    static int[] search(int [][] arr , int r , int c){
-        int start = r;
-        int end =  c;
+    
+    return new int[]{-1, -1};
+}
+    // static int[] search(int [][] arr , int r , int c){
+    //     int start = r;
+    //     int end =  c;
 
 
-        while(start<end)
-    }
+    //     while(start<end)
+    // }
 }
